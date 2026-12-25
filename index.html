@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF7EA">
+  <title>대출 상환 전략 보조기 — 눈사태 vs 눈덩이·중도상환 손익분기·빚 탈출 게이지 | 빚 탈출 수첩</title>
+  <meta name="description" content="여러 대출(카드론·신용대출·할부)을 적어 넣으면 눈사태(고금리 우선)와 눈덩이(작은 잔액 우선) 상환 순서를 월별 복리로 비교하고 총 이자·완납 개월을 알려 드려요. 중도상환수수료 손익분기, 매달 추가 상환 효과, 빚 탈출 게이지와 오늘의 응원까지 한곳에서. 로그인 없이 브라우저에만 저장되는 무료 웹툴.">
+  <meta name="keywords" content="대출 상환 계산기, 눈사태 눈덩이, 고금리 우선 상환, 대출 갚는 순서, 중도상환수수료 계산, 중도상환 손익분기, 대출 추가상환, 빚 갚기 계획, 카드론 신용대출 상환 순서, 빚 탈출, 대출 상환 전략, 빚 탈출 수첩">
+  <meta name="author" content="빚 탈출 수첩">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/debt-payoff-strategy-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="빚 탈출 수첩 — 대출 상환 전략 보조기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="대출 상환 전략 보조기 — 눈사태 vs 눈덩이·중도상환 손익분기 | 빚 탈출 수첩">
+  <meta property="og:description" content="여러 대출의 상환 순서를 눈사태(고금리 우선)와 눈덩이(작은 잔액 우선)로 비교해 총 이자·완납 개월을 한눈에. 중도상환수수료 손익분기, 월 추가 상환, 빚 탈출 게이지까지.">
+  <meta property="og:url" content="https://koreansumilim.github.io/debt-payoff-strategy-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/debt-payoff-strategy-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="빚 탈출 수첩 — 대출 상환 전략 보조기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="대출 상환 전략 보조기 — 빚 탈출 수첩">
+  <meta name="twitter:description" content="눈사태 vs 눈덩이 상환 순서 비교, 중도상환수수료 손익분기, 매달 추가 상환 효과, 빚 탈출 게이지. 로그인 없이 브라우저에만 저장.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/debt-payoff-strategy-calc/previews/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "빚 탈출 수첩 — 대출 상환 전략 보조기",
+    "url": "https://koreansumilim.github.io/debt-payoff-strategy-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "여러 대출의 눈사태(고금리 우선)·눈덩이(작은 잔액 우선) 상환 순서를 월별 복리로 비교하고, 중도상환수수료 손익분기·매달 추가 상환 효과·빚 탈출 게이지를 보여 주는 무료 웹툴.",
+    "featureList": [
+      "여러 대출 눈사태(고금리 우선) vs 눈덩이(저잔액 우선) 상환 순서 비교 — 총 납부 이자·완납 개월·잔액 감소 차트",
+      "중도상환수수료 손익분기 — 수수료 vs 절감 이자·손익분기 개월",
+      "매달 추가 상환 시뮬레이터 — 단축 개월 수·아끼는 총 이자",
+      "빚 탈출 게이지·마일스톤 배지·오늘 아낀 돈 보태기 기록",
+      "localStorage 자동 저장 · JSON 백업/불러오기 (서버 전송 없음)"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "눈사태와 눈덩이 상환 전략은 무엇이 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "눈사태(Avalanche)는 연이자율이 가장 높은 대출부터, 눈덩이(Snowball)는 남은 잔액이 가장 적은 대출부터 갚는 방식입니다. 두 방식 모두 모든 대출에 월 최소 상환액을 내고, 남는 금액(완납된 대출의 상환액 + 매달 추가 상환액)을 1순위 대출 하나에 몰아 넣습니다. 이론상 눈사태가 이자를 더 적게 내고, 눈덩이는 빨리 끝나는 대출이 생겨 동기가 붙는 장점이 있습니다. 이 계산기는 두 방식의 총 납부 이자와 완납 개월을 나란히 보여 줍니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "여러 대출이 있을 때 어떤 순서로 갚는 게 유리한가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "수수료나 우대 조건이 같다면 연이자율이 높은 대출부터 갚는 눈사태가 이자를 가장 적게 냅니다. 다만 이자율 차이가 작다면 총 이자 차이도 작기 때문에, 잔액이 적은 대출을 먼저 끝내 심리적 동기를 얻는 눈덩이를 고르는 것도 괜찮은 방법입니다. 두 전략을 모두 계산해 보고 차이를 확인해 보세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "중도상환수수료를 내고 지금 갚는 게 유리한지 어떻게 알 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "중도상환수수료와 그 돈을 지금 갚아서 아끼는 이자를 비교하면 됩니다. 이 계산기는 상환할 금액·연이자율·남은 기간·수수료율을 넣으면 수수료, 절감 이자(원리금균등·단순), 손익분기 개월을 계산합니다. 수수료 부과 기간이 남아 있으면 그 기간이 끝난 뒤 갚는 편이 유리한지도 함께 알려 드립니다. 실제 수수료 산식은 금융기관 약정서마다 다르니 꼭 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "매달 조금씩 더 갚으면 얼마나 빨리 끝나나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "탭 1의 ‘매달 조금 더 갚으면?’에서 추가 상환액을 0원부터 200만 원 이상까지 움직여 보면, 기본 최소 상환 대비 단축되는 개월 수와 아끼는 총 이자가 바로 바뀝니다. 추가 상환액은 눈사태 순서(고금리 우선)로 1순위 대출에 몰아서 상환한다고 가정합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "제가 적은 대출 정보는 어디로 전송되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "어디로도 전송되지 않습니다. 이 웹툴은 로그인도 서버도 없이 브라우저 안에서만 계산하며, 대출 목록·진행률·작은 성취 기록은 사용자의 브라우저 localStorage에만 저장됩니다. 다른 기기로 옮기고 싶을 때만 JSON 백업 파일을 직접 저장·불러오기 하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 결과가 실제 금융기관 금액과 다른 이유는 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 연이자율을 12로 나눈 월 이자(매월 복리)를 기준으로 단순화한 모의 계산입니다. 실제 금융기관은 일할 계산, 원금균등·만기일시 같은 상환 방식, 우대금리 변동, 중도상환수수료의 잔존 기간 비례 산식 등이 달라 금액이 다를 수 있습니다. 본 계산 결과는 참고용이며 투자 또는 대출 자문이 아닙니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ============================== TOP BAR ============================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="빚 탈출 수첩 맨 위로">
+        <span class="brand-stamp" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36"><rect width="40" height="40" rx="11" fill="#5E8B6E"/><path d="M20 6l7 7h-4.4v6h-5.2v-6H13z" fill="#FFE08A"/><rect x="9" y="21" width="22" height="12" rx="4" fill="#FFF3D6"/><circle cx="16" cy="27" r="2.1" fill="#5E8B6E"/><circle cx="24" cy="27" r="2.1" fill="#5E8B6E"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>빚 탈출 수첩</strong>
+          <small>대출 상환 전략 보조기</small>
+        </span>
+      </a>
+      <div class="toolbar" role="group" aria-label="수첩 도구">
+        <button id="btnExport" class="tool-btn" type="button" title="지금까지 적은 내용을 JSON 파일로 저장">💾 백업 저장</button>
+        <button id="btnImport" class="tool-btn" type="button" title="저장해 둔 JSON 백업 불러오기">📂 백업 불러오기</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+        <button id="btnCopy" class="tool-btn" type="button" title="결과 요약을 글로 복사">📋 요약 복사</button>
+        <button id="btnClear" class="tool-btn tool-btn--warn" type="button" title="대출 목록과 기록 전부 비우기">🗑 전체 비우기</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero">
+      <p class="hero-kicker">여러 개의 빚, 어떤 순서로 갚을까요?</p>
+      <h1>빚 탈출 수첩<span>대출 상환 전략 보조기</span></h1>
+      <p class="hero-lead">카드론·신용대출·할부를 한곳에 적어 두면 <b>눈사태(고금리 우선)</b>와 <b>눈덩이(작은 잔액 우선)</b> 중 어느 쪽이 이자를 덜 내는지, <b>중도상환수수료</b>를 내고 지금 갚는 게 남는 장사인지, 매달 조금 더 갚으면 <b>몇 달이나 당겨지는지</b> 한 번에 보여 드려요.</p>
+      <ul class="hero-chips" aria-label="주요 기능">
+        <li>🏔 눈사태 vs ⛄ 눈덩이</li>
+        <li>✂️ 중도상환 손익분기</li>
+        <li>➕ 매달 추가 상환</li>
+        <li>🌱 빚 탈출 게이지</li>
+      </ul>
+    </section>
+
+    <!-- ============================== TABS ============================== -->
+    <nav class="tabbar" role="tablist" aria-label="빚 탈출 수첩 탭">
+      <button class="tab is-active" id="tab-btn-calc" role="tab" aria-selected="true" aria-controls="panel-calc" data-tab="calc" type="button">
+        <span class="tab-num" aria-hidden="true">1</span>
+        <span class="tab-text"><strong>전략 계산</strong><small>순서 비교 · 중도상환 · 추가 상환</small></span>
+      </button>
+      <button class="tab" id="tab-btn-cheer" role="tab" aria-selected="false" aria-controls="panel-cheer" data-tab="cheer" tabindex="-1" type="button">
+        <span class="tab-num" aria-hidden="true">2</span>
+        <span class="tab-text"><strong>빚 탈출 · 오늘의 응원</strong><small>게이지 · 마일스톤 · 작은 성취</small></span>
+      </button>
+    </nav>
+
+    <!-- ============================== TAB 1 · 전략 계산 ============================== -->
+    <section id="panel-calc" class="panel" role="tabpanel" aria-labelledby="tab-btn-calc">
+
+      <!-- ① 대출 목록 -->
+      <section class="paper-card paper-card--loans" aria-labelledby="h-loans">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">STEP 1</p>
+            <h2 id="h-loans">내 대출 목록 <span class="count-pill" id="loanCountPill"></span></h2>
+            <p class="section-sub">금액은 원 단위, 이자율·수수료율은 % 단위로 적어 주세요. 적는 대로 자동 계산·저장돼요.</p>
+          </div>
+          <div class="section-actions">
+            <button id="btnAddLoan" class="btn btn--sage" type="button">＋ 대출 추가</button>
+            <button id="btnSampleLoans" class="btn btn--ghost" type="button">샘플로 초기화</button>
+          </div>
+        </div>
+
+        <div id="loanList" class="loan-list"></div>
+        <div id="loanEmpty" class="empty-card" hidden>
+          <span aria-hidden="true">📒</span>
+          <p><strong>대출 목록이 비어 있어요.</strong><br>‘＋ 대출 추가’로 직접 적거나, ‘샘플로 초기화’를 누르면 예시 3건으로 바로 체험해 볼 수 있어요.</p>
+        </div>
+        <p class="hint hint--soft">💡 중도상환수수료율·부과 남은 개월은 ‘중도상환, 지금 갚을까?’에서 자동으로 불러올 수 있어요. 모르면 0으로 두어도 계산에는 지장이 없어요.</p>
+      </section>
+
+      <!-- 쿠팡 중간 팁 카드 슬롯 (기본 꺼짐 · enabled:false 이면 미렌더) -->
+      <div id="coupang-mid-slot" hidden></div>
+
+      <!-- ② 전략 비교 결과 -->
+      <section class="paper-card paper-card--result" aria-labelledby="h-result">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">STEP 2</p>
+            <h2 id="h-result">눈사태 vs 눈덩이, 어느 쪽이 이득일까?</h2>
+            <p class="section-sub">모든 대출에 월 최소 상환액을 내고, 남는 금액은 1순위 대출에 몰아 넣는다고 가정했어요. 이자는 매월 복리(연이자율 ÷ 12)로 계산합니다.</p>
+          </div>
+        </div>
+        <div id="strategyResult" class="strategy-result" aria-live="polite"></div>
+      </section>
+
+      <!-- ③ 중도상환수수료 손익분기 -->
+      <section class="paper-card paper-card--prepay" aria-labelledby="h-prepay">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">STEP 3</p>
+            <h2 id="h-prepay">중도상환, 지금 갚을까?</h2>
+            <p class="section-sub">상환할 금액과 수수료율을 넣으면 수수료와 절감 이자를 비교해 지금 갚는 게 유리한지 알려 드려요.</p>
+          </div>
+        </div>
+
+        <div class="prepay-layout">
+          <div class="prepay-inputs">
+            <label class="field field--wide">
+              <span>등록된 대출에서 불러오기</span>
+              <select id="prepayLoanSelect"><option value="">— 대출을 골라 자동 입력 —</option></select>
+            </label>
+            <div class="field-grid">
+              <label class="field"><span>상환할 금액</span><span class="input-wrap"><input id="prepayAmount" data-kind="money" inputmode="numeric" type="text" autocomplete="off" aria-label="상환할 금액"><em>원</em></span></label>
+              <label class="field"><span>현재 연이자율</span><span class="input-wrap"><input id="prepayRate" data-kind="rate" inputmode="decimal" type="text" autocomplete="off" aria-label="현재 연이자율"><em>%</em></span></label>
+              <label class="field"><span>남은 기간</span><span class="input-wrap"><input id="prepayMonths" data-kind="int" inputmode="numeric" type="text" autocomplete="off" aria-label="남은 기간 개월"><em>개월</em></span></label>
+              <label class="field"><span>중도상환수수료율</span><span class="input-wrap"><input id="prepayFeeRate" data-kind="rate" inputmode="decimal" type="text" autocomplete="off" aria-label="중도상환수수료율"><em>%</em></span></label>
+              <label class="field"><span>수수료 부과 남은 개월 <small>0이면 면제</small></span><span class="input-wrap"><input id="prepayFeeMonths" data-kind="int" inputmode="numeric" type="text" autocomplete="off" aria-label="수수료 부과 남은 개월"><em>개월</em></span></label>
+            </div>
+            <p class="hint hint--soft">💡 대출을 불러오면 남은 기간은 ‘월 최소 상환액으로 갚을 때 남는 개월 수’로 추정해 채워요. 실제 약정 만기와 다를 수 있어요.</p>
+          </div>
+          <div id="prepayResult" class="prepay-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ④ 월 추가 상환 시뮬레이터 -->
+      <section class="paper-card paper-card--extra" aria-labelledby="h-extra">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">STEP 4</p>
+            <h2 id="h-extra">매달 조금 더 갚으면?</h2>
+            <p class="section-sub">매달 최소 상환액 위에 얼마를 더 얹으면 완납이 몇 달이나 당겨지고 이자를 얼마나 아끼는지 보여 드려요.</p>
+          </div>
+        </div>
+
+        <div class="extra-controls">
+          <div class="extra-slider-box">
+            <label for="extraRange" class="sr-only">매달 추가 상환액 슬라이더</label>
+            <input id="extraRange" class="extra-range" type="range" min="0" max="2000000" step="10000" value="0" aria-label="매달 추가 상환액 슬라이더 (0원~2,000,000원)">
+            <div class="extra-range-marks" aria-hidden="true"><span>0원</span><span>50만</span><span>100만</span><span>150만</span><span>200만</span></div>
+          </div>
+          <div class="extra-amount-box">
+            <label for="extraAmount">매달 추가 상환액</label>
+            <span class="input-wrap input-wrap--big"><input id="extraAmount" inputmode="numeric" type="text" value="0" autocomplete="off"><em>원</em></span>
+          </div>
+        </div>
+        <div class="extra-chips" role="group" aria-label="추가 상환액 빠른 선택">
+          <button class="extra-chip is-active" type="button" data-amount="0">0원</button>
+          <button class="extra-chip" type="button" data-amount="100000">+10만</button>
+          <button class="extra-chip" type="button" data-amount="200000">+20만</button>
+          <button class="extra-chip" type="button" data-amount="300000">+30만</button>
+          <button class="extra-chip" type="button" data-amount="500000">+50만</button>
+        </div>
+        <div id="extraResult" class="extra-result" aria-live="polite"></div>
+      </section>
+
+      <!-- 유료 가이드 슬롯 (기본 꺼짐) -->
+      <div id="paid-guide-slot" hidden></div>
+
+      <!-- 기존 「이자줄임표」 상호 링크 -->
+      <section class="related-card" aria-labelledby="h-related">
+        <div class="related-emoji" aria-hidden="true">✂️</div>
+        <div>
+          <h3 id="h-related">대출이 딱 하나라면?</h3>
+          <p>원리금균등·원금균등·만기일시 비교나 거치기간, 2026년 기준 중도상환수수료 상한(3년)까지 자세히 보고 싶다면 기존 <b>「이자줄임표」</b>가 더 정확해요.</p>
+          <a class="related-link" href="https://koreansumilim.github.io/loan-repayment-calc/">이자줄임표 — 대출 상환 계산기로 이동 →</a>
+        </div>
+      </section>
+
+      <p class="disclaimer" id="disclaimer-calc">본 계산 결과는 참고용 모의 계산이며 실제 금융기관의 상환 조건·우대금리·수수료 산정 방식과 다를 수 있습니다. 투자 또는 대출 자문이 아닙니다.</p>
+    </section>
+
+    <!-- ============================== TAB 2 · 빚 탈출 · 오늘의 응원 ============================== -->
+    <section id="panel-cheer" class="panel" role="tabpanel" aria-labelledby="tab-btn-cheer" hidden>
+
+      <!-- 오늘의 응원 한 줄 -->
+      <section class="quote-card" aria-labelledby="h-quote">
+        <p class="quote-kicker">☀️ 오늘의 응원 한 줄</p>
+        <blockquote id="quoteText" class="quote-text" aria-live="polite">오늘 갚은 만큼, 내일의 숨이 조금 더 편해집니다.</blockquote>
+        <div class="quote-foot">
+          <button id="btnQuoteReroll" class="btn btn--butter" type="button">다른 한 줄 보기 ↻</button>
+        </div>
+      </section>
+
+      <!-- 탈출 게이지 -->
+      <section class="paper-card paper-card--gauge" aria-labelledby="h-gauge">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">진행률</p>
+            <h2 id="h-gauge">나의 빚 탈출 게이지</h2>
+            <p class="section-sub">시작 총 부채 대비 지금까지 갚은 비율이에요. 아래 대출 잔액을 줄이거나 ‘오늘 아낀 돈’을 보태면 바로 올라가요.</p>
+          </div>
+          <div class="gauge-start-edit">
+            <label for="startDebtInput">시작 총 부채</label>
+            <span class="input-wrap"><input id="startDebtInput" inputmode="numeric" type="text" autocomplete="off"><em>원</em></span>
+            <button id="btnAutoStart" class="mini-btn" type="button">자동으로</button>
+            <small id="startDebtMode">자동 (지금까지 본 최대 잔액 합)</small>
+          </div>
+        </div>
+
+        <div class="gauge-wrap">
+          <div class="gauge-top">
+            <span class="gauge-pct" id="gaugePercent">0.0%</span>
+            <span class="gauge-caption">빚 탈출 진행률</span>
+          </div>
+          <div class="gauge-track" id="gaugeTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="빚 탈출 진행률">
+            <div class="gauge-fill" id="gaugeFill"></div>
+            <span class="gauge-tick" style="left:1%"></span>
+            <span class="gauge-tick" style="left:10%"></span>
+            <span class="gauge-tick" style="left:25%"></span>
+            <span class="gauge-tick" style="left:50%"></span>
+            <span class="gauge-tick" style="left:75%"></span>
+          </div>
+          <dl class="gauge-stats">
+            <div><dt>시작 총 부채</dt><dd id="statStart">0원</dd></div>
+            <div><dt>누적 상환액</dt><dd id="statPaid" class="is-good">0원</dd></div>
+            <div><dt>남은 잔액</dt><dd id="statRemain">0원</dd></div>
+          </dl>
+        </div>
+
+        <h3 class="sub-h">마일스톤 배지</h3>
+        <ul class="milestones" id="milestones"></ul>
+
+        <div class="plan-box">
+          <h3 class="sub-h">이 속도라면 예상 남은 기간</h3>
+          <div id="planSummary" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 오늘 아낀 돈 보탰어요 -->
+      <section class="paper-card paper-card--treat" aria-labelledby="h-treat">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">작은 성취</p>
+            <h2 id="h-treat">오늘 아낀 돈 보탰어요</h2>
+            <p class="section-sub">배달 대신 집밥, 카페 대신 집 커피. 아낀 돈을 보태면 남은 잔액과 예상 남은 기간에서 바로 빠져요.</p>
+          </div>
+          <div class="treat-total-box">
+            <span>누적 보탠 금액</span>
+            <strong id="treatTotal">0원</strong>
+            <small id="treatCount">0건</small>
+          </div>
+        </div>
+
+        <div class="treat-quick-row" role="group" aria-label="오늘 아낀 돈 빠른 선택">
+          <button class="treat-quick" type="button" data-amount="5000">+5,000원</button>
+          <button class="treat-quick" type="button" data-amount="10000">+10,000원</button>
+          <button class="treat-quick" type="button" data-amount="30000">+30,000원</button>
+          <button class="treat-quick" type="button" data-amount="50000">+50,000원</button>
+        </div>
+
+        <div class="treat-form">
+          <label class="field"><span>직접 입력</span><span class="input-wrap"><input id="treatAmount" inputmode="numeric" type="text" placeholder="예: 15000" autocomplete="off"><em>원</em></span></label>
+          <label class="field field--note"><span>한 줄 메모 <small>선택</small></span><span class="input-wrap"><input id="treatNote" type="text" maxlength="40" placeholder="예: 배달 대신 집밥, 카페 패스" autocomplete="off"></span></label>
+          <button id="btnTreatAdd" class="btn btn--coral" type="button">보태기</button>
+        </div>
+
+        <h3 class="sub-h">보탠 기록</h3>
+        <p id="treatEmpty" class="hint">아직 보탠 기록이 없어요. 위 버튼으로 첫 기록을 남겨 보세요.</p>
+        <ul id="treatHistory" class="treat-history"></ul>
+      </section>
+
+      <p class="disclaimer" id="disclaimer-cheer">본 계산 결과는 참고용 모의 계산이며 실제 금융기관의 상환 조건·우대금리·수수료 산정 방식과 다를 수 있습니다. 투자 또는 대출 자문이 아닙니다.</p>
+    </section>
+
+    <!-- 쿠팡 하단 배너 슬롯 (기본 꺼짐) -->
+    <div id="coupang-banner-slot" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">빚 탈출 수첩 <span>· 대출 상환 전략 보조기</span></p>
+      <p class="footer-note">로그인 없음 · 서버 전송 없음 · 모든 기록은 이 브라우저에만 저장됩니다.</p>
+      <div class="a2hs-slot" data-a2hs data-a2hs-lang="ko"></div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="copyFallback" class="copy-fallback" hidden>
+    <div class="copy-fallback-inner">
+      <p><strong>자동 복사가 막혀 있어요.</strong> 아래 글을 길게 눌러 직접 복사해 주세요.</p>
+      <textarea id="copyFallbackText" readonly rows="10" aria-label="결과 요약 글"></textarea>
+      <button id="btnCopyFallbackClose" class="btn btn--sage" type="button">닫기</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="a2hs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
