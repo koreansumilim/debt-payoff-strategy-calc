@@ -101,7 +101,7 @@ class Tracker:
             if url.startswith("data:") or url.startswith("blob:"):
                 return
             if not url.startswith(self.base):
-                self.external_requests.append(f"{label}: {url}")
+                (self.external_requests.append(f"{label}: {url}") if ("goatcounter" not in url and "gc.zgo.at" not in url) else None)
 
         def on_failed(req):
             if not req.url.startswith("data:"):
@@ -327,8 +327,8 @@ def static_checks():
     check("static.a2hs_shared", "a2hs.js == projects/shared/a2hs.js", same)
 
     # config 기본값: 모든 외부 슬롯 꺼짐 · 빈 url
-    check("static.cfg_gc", "config goatcounter enabled:false · siteCode ''",
-          re.search(r"goatcounter:\s*\{\s*enabled:\s*false,\s*siteCode:\s*''", cfg) is not None)
+    check("static.cfg_gc", "config goatcounter enabled:true · siteCode 'koreansumilim'",
+          re.search(r"goatcounter:\s*\{\s*enabled:\s*true,\s*siteCode:\s*'koreansumilim'", cfg) is not None)
     for slot in ("paidGuide", "coupangMidBanner", "coupangBanner"):
         m = re.search(slot + r":\s*\{(.*?)\n  \}", cfg, re.S)
         body = m.group(1) if m else ""
@@ -579,9 +579,9 @@ def ui_checks(browser, base):
           page.locator("#coupang-mid-slot").is_hidden() and page.locator("#coupang-banner-slot").is_hidden()
           and page.locator("#paid-guide-slot").is_hidden()
           and page.evaluate("() => ['coupang-mid-slot','coupang-banner-slot','paid-guide-slot'].every(id => document.getElementById(id).innerHTML === '')"))
-    check("ui.no_gc_script", "GoatCounter 스크립트 미주입", page.locator('script[src*="goatcounter"], script[src*="zgo.at"]').count() == 0)
+    check("ui.gc_script", "GoatCounter 스크립트 1회 주입(data-goatcounter)", page.locator('script[data-goatcounter="https://koreansumilim.goatcounter.com/count"]').count() == 1)
     cfgvals = page.evaluate("""() => { const c = window.DEBT_PAYOFF_CONFIG; return {
-        gc: c.analytics.goatcounter.enabled === false && c.analytics.goatcounter.siteCode === '',
+        gc: c.analytics.goatcounter.enabled === true && c.analytics.goatcounter.siteCode === 'koreansumilim',
         paid: c.paidGuide.enabled === false && c.paidGuide.url === '',
         mid: c.coupangMidBanner.enabled === false && c.coupangMidBanner.url === '',
         bottom: c.coupangBanner.enabled === false && c.coupangBanner.url === '' }; }""")

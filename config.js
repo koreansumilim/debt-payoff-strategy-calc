@@ -4,9 +4,8 @@
    이 파일만 수정하면 사이트에 바로 반영됩니다. (빌드 과정 없음)
 
    1) siteUrl — 배포 주소 (canonical · og:url · og:image)
-   2) analytics.goatcounter — 방문 통계 슬롯
-      · 기본 enabled:false · siteCode:'' → 외부 네트워크 요청 0건
-      · 2026-12-26 05:00 아침 브리핑에서 대표님 확인 전까지 켜지 않음
+   2) analytics.goatcounter — 방문 통계 슬롯 (GoatCounter, 쿠키리스·비공개 대시보드)
+      · 2026-12-26 대표님 승인("게시")으로 enabled:true · siteCode:'koreansumilim'
    3) paidGuide — 유료 가이드/전자책 슬롯
       · 미확정 상품(크몽·리틀리 등) 가격·링크 하드코딩 금지 → 기본 꺼짐
    4) coupangMidBanner — 입력 카드 아래 '에디터 추천 팁' 카드 슬롯 (기본 꺼짐)
@@ -22,11 +21,11 @@ window.DEBT_PAYOFF_CONFIG = {
   /* 배포 주소 */
   siteUrl: 'https://koreansumilim.github.io/debt-payoff-strategy-calc/',
 
-  /* 방문 통계 슬롯 — 확정 전까지 절대 켜지 않음 (외부 요청 0건 유지) */
+  /* 방문 통계 슬롯 — 2026-12-26 대표님 승인("게시")으로 활성화 (GoatCounter, 쿠키리스·비공개) */
   analytics: {
     goatcounter: {
-      enabled: false,
-      siteCode: ''
+      enabled: true,
+      siteCode: 'koreansumilim'
     }
   },
 
