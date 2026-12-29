@@ -1138,7 +1138,7 @@
           '<span class="promo-kicker">' + esc(cm.kicker || '') + '</span>' +
           '<h3>' + esc(cm.title) + '</h3>' +
           '<p>' + esc(cm.description) + '</p>' +
-          '<a class="promo-cta" href="' + esc(cm.url) + '" target="_blank" rel="noopener sponsored">' + esc(cm.ctaLabel || '살펴보기') + ' ↗</a>' +
+          '<a class="promo-cta" href="' + esc(cm.url) + '" target="_blank" rel="noopener sponsored" data-goatcounter-click="coupang:debt-payoff-strategy-calc-mid">' + esc(cm.ctaLabel || '살펴보기') + ' ↗</a>' +
           '<p class="promo-disclosure">' + esc(cm.disclosure) + '</p>' +
           '</section>';
       } else {
@@ -1157,7 +1157,7 @@
           '<span class="promo-badge">' + esc(cb.badge || '') + '</span>' +
           '<h3>' + esc(cb.title) + '</h3>' +
           '<p>' + esc(cb.description) + '</p>' +
-          '<a class="promo-cta" href="' + esc(cb.url) + '" target="_blank" rel="noopener sponsored">' + esc(cb.ctaLabel || '쿠팡에서 보기') + ' ↗</a>' +
+          '<a class="promo-cta" href="' + esc(cb.url) + '" target="_blank" rel="noopener sponsored" data-goatcounter-click="coupang:debt-payoff-strategy-calc-bottom">' + esc(cb.ctaLabel || '쿠팡에서 보기') + ' ↗</a>' +
           '<p class="promo-disclosure">' + esc(cb.disclosure) + '</p>' +
           '</section>';
       } else {
@@ -1165,6 +1165,9 @@
         bannerHost.innerHTML = '';
       }
     }
+
+    // 동적 슬롯 재렌더 후 GoatCounter 클릭 이벤트 재바인딩 (count.js 로드 전이면 count.js가 로드 시 바인딩)
+    if (window.goatcounter && typeof window.goatcounter.bind_events === 'function') window.goatcounter.bind_events();
   }
 
   /* ========================================================================

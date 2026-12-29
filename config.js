@@ -44,26 +44,28 @@ window.DEBT_PAYOFF_CONFIG = {
     rel: 'noopener'
   },
 
-  /* 쿠팡 파트너스 중간 추천 카드 (기본 꺼짐 · 1팀 단축 링크 수령 후 반영) */
+  /* 쿠팡 파트너스 중간 추천 카드 — 2026-12-29 1팀 단축 링크 연결 완료(?subid=webtool)
+     · 인디고 생활의 온도 만년형 가계부, 올리브 (productId 1198912576 · 11,390원 · 상품평 1,927 · ★4.5) */
   coupangMidBanner: {
-    enabled: false,
-    kicker: '',
-    title: '',
-    description: '',
-    ctaLabel: '살펴보기',
-    url: '',
+    enabled: true,
+    kicker: '💡 빚 갚으며 같이 쓰는 것',
+    title: '갚는 돈과 남는 돈, 한 권에 적으면 다음 달이 보여요',
+    description: '인디고 생활의 온도 만년형 가계부 (올리브) — 11,390원 · 상품평 1,927 · ★4.5. 매달 들어오고 나가는 돈을 손으로 적으며 갚을 돈을 함께 확인해 보세요.',
+    ctaLabel: '가계부 살펴보기',
+    url: 'https://link.coupang.com/a/jRMkMfitCC?subid=webtool',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },
 
-  /* 쿠팡 파트너스 하단 배너 (기본 꺼짐) */
+  /* 쿠팡 파트너스 하단 배너 — 2026-12-29 연결
+     · 지폐 100장 수납 저축챌린지 지폐보관함, 검정 (productId 9551861359 · 5,000원 · 상품평 53) */
   coupangBanner: {
-    enabled: false,
+    enabled: true,
     badge: '쿠팡 파트너스',
-    title: '',
-    description: '',
+    title: '현금 상환·비상금은 한곳에 모아 두면 덜 쓰게 돼요',
+    description: '지폐 100장 수납가능 저축챌린지 지폐보관함 (검정) — 5,000원 · 상품평 53. 100장 단위로 꽂아 두는 절약 노트로 비상금·저축 목표를 눈으로 보며 모아 보세요.',
     imageUrl: '',
-    ctaLabel: '쿠팡에서 보기',
-    url: '',
+    ctaLabel: '저축 보관함 보기',
+    url: 'https://link.coupang.com/a/jRMmrJs3We?subid=webtool',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },
 

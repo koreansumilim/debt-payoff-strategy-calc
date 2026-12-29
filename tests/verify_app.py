@@ -32,6 +32,11 @@ DEPLOY_URL = "https://koreansumilim.github.io/debt-payoff-strategy-calc/"
 INTEREST_CUTTER_URL = "https://koreansumilim.github.io/loan-repayment-calc/"
 STORAGE_KEY = "debtPayoffStrategy.v1.state"
 DISCLAIMER = "본 계산 결과는 참고용 모의 계산이며 실제 금융기관의 상환 조건·우대금리·수수료 산정 방식과 다를 수 있습니다. 투자 또는 대출 자문이 아닙니다."
+COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+COUPANG_URLS = {
+    "coupangMidBanner": "https://link.coupang.com/a/jRMkMfitCC?subid=webtool",
+    "coupangBanner": "https://link.coupang.com/a/jRMmrJs3We?subid=webtool",
+}
 SHARED_A2HS = "/workspace/projects/shared/a2hs.js"
 BACKUP_TMP = os.path.join(HERE, "_backup_roundtrip.json")
 
@@ -333,11 +338,15 @@ def static_checks():
     # config 기본값: 모든 외부 슬롯 꺼짐 · 빈 url
     check("static.cfg_gc", "config goatcounter enabled:true · siteCode 'koreansumilim'",
           re.search(r"goatcounter:\s*\{\s*enabled:\s*true,\s*siteCode:\s*'koreansumilim'", cfg) is not None)
-    for slot in ("paidGuide", "coupangMidBanner", "coupangBanner"):
+    m = re.search(r"paidGuide:\s*\{(.*?)\n  \}", cfg, re.S)
+    body = m.group(1) if m else ""
+    check("static.cfg_paidGuide", "config paidGuide enabled:false · url:''",
+          "enabled: false" in body and "url: ''" in body, body[:120])
+    for slot, url in COUPANG_URLS.items():
         m = re.search(slot + r":\s*\{(.*?)\n  \}", cfg, re.S)
         body = m.group(1) if m else ""
-        check(f"static.cfg_{slot}", f"config {slot} enabled:false · url:''",
-              "enabled: false" in body and "url: ''" in body, body[:120])
+        check(f"static.cfg_{slot}", f"config {slot} enabled:true · ?subid=webtool · 대가성 문구",
+              "enabled: true" in body and f"url: '{url}'" in body and COUPANG_DISCLOSURE in body, body[:160])
 
     # 디자인: 새 웹툴 고유 팔레트/CSS 변수
     check("static.css_vars", "크림·세이지·버터·코랄·라일락 팔레트 변수",
@@ -579,17 +588,31 @@ def ui_checks(browser, base):
     check("ui.extra_init", "추가 상환 초기(0원) — 현재 완납까지 표시",
           f"{av_ref['months']}개월" in page.inner_text("#extraResult") and won(av_ref["totalInterest"]) in page.inner_text("#extraResult"))
     check("ui.related", "이자줄임표 상호 링크 카드", page.locator('a.related-link').get_attribute("href") == INTEREST_CUTTER_URL)
-    check("ui.slots_hidden", "슬롯 3종 기본 꺼짐(미렌더)",
-          page.locator("#coupang-mid-slot").is_hidden() and page.locator("#coupang-banner-slot").is_hidden()
+    def _link(sel):
+        a = page.locator(sel)
+        return {"href": a.get_attribute("href"), "rel": a.get_attribute("rel") or "", "click": a.get_attribute("data-goatcounter-click")}
+    mid_a = _link("#coupang-mid-card a.promo-cta")
+    bot_a = _link("#coupang-banner-card a.promo-cta")
+    check("ui.coupang_slots_shown", "쿠팡 슬롯 2종 활성 렌더(중간·하단) · 유료 가이드는 꺼짐 미렌더",
+          page.locator("#coupang-mid-slot").is_visible() and page.locator("#coupang-banner-slot").is_visible()
           and page.locator("#paid-guide-slot").is_hidden()
-          and page.evaluate("() => ['coupang-mid-slot','coupang-banner-slot','paid-guide-slot'].every(id => document.getElementById(id).innerHTML === '')"))
+          and page.evaluate("() => document.getElementById('paid-guide-slot').innerHTML === ''"))
+    check("ui.coupang_links", "쿠팡 링크 2종: ?subid=webtool · rel(noopener sponsored) · GoatCounter 클릭 ID",
+          mid_a["href"] == COUPANG_URLS["coupangMidBanner"] and bot_a["href"] == COUPANG_URLS["coupangBanner"]
+          and "noopener" in mid_a["rel"] and "sponsored" in mid_a["rel"]
+          and "noopener" in bot_a["rel"] and "sponsored" in bot_a["rel"]
+          and mid_a["click"] == "coupang:debt-payoff-strategy-calc-mid"
+          and bot_a["click"] == "coupang:debt-payoff-strategy-calc-bottom", (mid_a, bot_a))
+    check("ui.coupang_disclosure", "쿠팡 대가성 문구(공식) 카드 2곳 모두 노출",
+          page.inner_text("#coupang-mid-card").count(COUPANG_DISCLOSURE) == 1
+          and page.inner_text("#coupang-banner-card").count(COUPANG_DISCLOSURE) == 1)
     check("ui.gc_script", "GoatCounter 스크립트 1회 주입(data-goatcounter)", page.locator('script[data-goatcounter="https://koreansumilim.goatcounter.com/count"]').count() == 1)
     cfgvals = page.evaluate("""() => { const c = window.DEBT_PAYOFF_CONFIG; return {
         gc: c.analytics.goatcounter.enabled === true && c.analytics.goatcounter.siteCode === 'koreansumilim',
         paid: c.paidGuide.enabled === false && c.paidGuide.url === '',
-        mid: c.coupangMidBanner.enabled === false && c.coupangMidBanner.url === '',
-        bottom: c.coupangBanner.enabled === false && c.coupangBanner.url === '' }; }""")
-    check("ui.cfg_js", "런타임 config 슬롯 전부 꺼짐", all(cfgvals.values()), cfgvals)
+        mid: c.coupangMidBanner.enabled === true && c.coupangMidBanner.url === 'https://link.coupang.com/a/jRMkMfitCC?subid=webtool',
+        bottom: c.coupangBanner.enabled === true && c.coupangBanner.url === 'https://link.coupang.com/a/jRMmrJs3We?subid=webtool' }; }""")
+    check("ui.cfg_js", "런타임 config: 쿠팡 2슬롯 활성(?subid=webtool) · paidGuide 꺼짐", all(cfgvals.values()), cfgvals)
     check("ui.a2hs", "홈 화면에 추가 버튼(A2HS) 마운트", page.evaluate("() => !!window.A2HS") and page.locator(".a2hs-slot button").count() >= 1)
     stored = page.evaluate("(k) => JSON.parse(localStorage.getItem(k))", STORAGE_KEY)
     check("ui.storage_init", "localStorage 자동 저장 — 샘플 3건·v1", bool(stored) and stored["version"] == 1 and len(stored["loans"]) == 3)
