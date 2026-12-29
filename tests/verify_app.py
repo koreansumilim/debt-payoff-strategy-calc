@@ -286,6 +286,10 @@ def static_checks():
     check("static.storage_key", "localStorage 키 문자열 일치", f"'{STORAGE_KEY}'" in js)
     check("static.related_link", "기존 이자줄임표 상호 링크", INTEREST_CUTTER_URL in html and 'href="https://koreansumilim.github.io/loan-repayment-calc/"' in html)
     check("static.related_copy", "이자줄임표 안내 문구", "이자줄임표" in html and "대출이 딱 하나라면" in html)
+    check("static.ai_banner", "AI 부수익 진단기 배너 + GoatCounter 클릭 이벤트(cta:ai-income-finder-from-debt-payoff-strategy-calc)",
+          'id="ai-kit-banner"' in html
+          and 'data-goatcounter-click="cta:ai-income-finder-from-debt-payoff-strategy-calc"' in html
+          and 'href="https://koreansumilim.github.io/ai-income-finder/"' in html)
 
     # JSON-LD
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
